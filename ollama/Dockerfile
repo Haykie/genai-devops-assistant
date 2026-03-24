@@ -1,2 +1,2 @@
 FROM ollama/ollama:latest
-CMD ["ollama", "serve"]
+CMD ["serve"]
