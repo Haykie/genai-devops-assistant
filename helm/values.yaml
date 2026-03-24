@@ -1,0 +1,7 @@
+replicaCount: 1
+image:
+  backend: haykie/genai-backend:latest
+  ui: haykie/genai-ui:latest
+  ollama: haykie/genai-ollama:latest
+service:
+  type: ClusterIP

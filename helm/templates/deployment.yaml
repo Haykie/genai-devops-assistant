@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: genai-devops-assistant
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: genai-devops-assistant
+  template:
+    metadata:
+      labels:
+        app: genai-devops-assistant
+    spec:
+      containers:
+        - name: backend
+          image: {{ .Values.image.backend }}
+          ports:
+            - containerPort: 8000
+        - name: ui
+          image: {{ .Values.image.ui }}
+          ports:
+            - containerPort: 80
+        - name: ollama
+          image: {{ .Values.image.ollama }}
+          ports:
+            - containerPort: 11434
